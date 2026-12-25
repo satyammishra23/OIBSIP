@@ -1,0 +1,154 @@
+:root {
+  --page: #dce2ea;
+  --body: #232b38;
+  --lcd: #c7d3b2;
+  --lcd-ink: #1f2a1a;
+
+  --key: #f1f3f6;
+  --key-edge: #aeb6c2;
+  --key-ink: #1d2430;
+  --op: #3d4d69;
+  --op-edge: #263247;
+  --util: #8c99ae;
+  --util-edge: #626e85;
+  --equals: #f2b84b;
+  --equals-edge: #b98319;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--page);
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.calculator {
+  width: min(100%, 360px);
+  padding: 22px;
+  background: var(--body);
+  border-radius: 28px;
+  box-shadow: 0 24px 48px -16px rgba(35, 43, 56, 0.55);
+}
+
+/* LCD */
+.display {
+  min-height: 112px;
+  padding: 14px 16px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  background: var(--lcd);
+  color: var(--lcd-ink);
+  border-radius: 10px;
+  box-shadow: inset 0 3px 6px rgba(31, 42, 26, 0.35);
+  font-family: "Share Tech Mono", ui-monospace, monospace;
+  overflow: hidden;
+}
+
+.display__expression {
+  min-height: 1.3em;
+  max-width: 100%;
+  font-size: 1rem;
+  opacity: 0.65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl; /* keeps the latest part visible when it gets long */
+}
+
+.display__result {
+  max-width: 100%;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.display__result.is-long {
+  font-size: 1.6rem;
+}
+
+/* Keys */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 12px;
+}
+
+.key {
+  --edge: var(--key-edge);
+  height: 62px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--key);
+  color: var(--key-ink);
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--edge);
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+
+.key--wide { grid-column: span 2; }
+
+.key--util   { --edge: var(--util-edge);   background: var(--util);   color: #fff; }
+.key--op     { --edge: var(--op-edge);     background: var(--op);     color: #fff; }
+.key--equals { --edge: var(--equals-edge); background: var(--equals); color: var(--key-ink); }
+
+/* the operator waiting for the next number */
+.key--op.is-active {
+  background: #fff;
+  color: var(--op);
+}
+
+.key:active,
+.key.is-pressed {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--edge);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--equals);
+  outline-offset: 3px;
+}
+
+/* laptop and desktop screens */
+@media (min-width: 768px) {
+  .calculator {
+    width: 460px;
+    padding: 30px;
+    border-radius: 34px;
+  }
+  .display {
+    min-height: 150px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+  }
+  .display__expression { font-size: 1.2rem; }
+  .display__result { font-size: 3.6rem; }
+  .display__result.is-long { font-size: 2rem; }
+  .keys { gap: 18px 16px; }
+  .key {
+    height: 80px;
+    font-size: 1.6rem;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .calculator { padding: 16px; }
+  .key { height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key { transition: none; }
+}
